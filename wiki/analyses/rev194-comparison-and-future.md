@@ -62,8 +62,7 @@ Electron 化または Web アプリ化では、Canvas/WebGL 上に renderer と 
 ## Open Questions
 
 - rev194 の source zip または SVN/CVS 履歴はどこかに残っているか
-- YAML 保存が JYAML バグにより無効化されている件は、実際の現代 JVM でも再現するか
-- WASM と Electron のどちらを最初の移植ターゲットにするか
+- YAML 保存が JYAML バグにより無効化されている件は、実際の現代 JVM でも再現するか（未検証。2026-06-10 に Java/SWT 版の延命を中止し、TypeScript/Web から仕様移植を進めている）
 
 ## Updates
 
@@ -71,3 +70,5 @@ Electron 化または Web アプリ化では、Canvas/WebGL 上に renderer と 
 - 2026-06-10: standalone source zip は見つからなかったが、rev194 バイナリ内の `.svn/text-base` と class decompile から [rev194-recovered-src](../sources/rev194-recovered-src.md)を生成。`scripts/build-rev194-recovered.sh` で Java 19 コンパイル検証済み。
 - 2026-06-10: rev194 の現代 macOS 起動確認は中止。Java/SWT 版の延命は無理と判断し、以後は TypeScript/Web/Electron 移植の最小仕様抽出へ進める。
 - 2026-06-10: [TypeScript + Web MVP](typescript-web-mvp.md) を作成し、`web/` に初期実装を追加。
+- 2026-11-07: 旧項目「WASM と Electron のどちらを最初の移植ターゲットにするか」。最初の移植先は TypeScript/Web、Electron は後段の配布形態と決定済みのため、WASM と Electron の初期ターゲット選択を Open Questions から外した。ブラウザ版 core と Canvas UI の実装も追加されている（commit `e43b677`、`wiki/log.md:63-78`、本ページの Updates 2026-06-10 および [TypeScript + Web MVP](typescript-web-mvp.md)より）。
+- 2026-11-07: 旧項目「YAML 保存が JYAML バグにより無効化されている件は、実際の現代 JVM でも再現するか」。現代 JVM での JYAML バグ再現は未検証のまま残し、Java/SWT 版の延命中止と TypeScript/Web 移植への移行を追記した。Web 版は `js-yaml` による入出力を実装している（commit `a073edb`、`e43b677`、`wiki/log.md:59-78`、`web/package.json:11-13`、[TypeScript + Web MVP](typescript-web-mvp.md)より）。

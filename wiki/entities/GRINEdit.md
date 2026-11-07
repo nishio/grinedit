@@ -26,10 +26,11 @@ GRINEdit は[西尾泰和](nishio-hirokazu.md)が2006年頃に開発したグラ
 - **rev194 / alpha0.20 相当** — 手元で確認した公開ミラー上の最新候補バイナリ。[rev194 バイナリ](../sources/grinedit-bin-rev194.md)として取得済み。バイナリ内の残存ソースから [rev194-recovered-src](../sources/rev194-recovered-src.md)を復元済み。alpha0.10 との差分は[rev194 比較と将来判断](../analyses/rev194-comparison-and-future.md)に整理。
 
 ## Open Questions
-- rev194 を現代 macOS で起動できるか
+- rev194 を現代 macOS で起動できるかは未検証。2026-06-10 に起動確認を中止し、Java 版は「読むための歴史的実装」として仕様抽出に使う方針へ移行した（[rev194 比較と将来判断](../analyses/rev194-comparison-and-future.md)の Updates より）
 - rev194 以降のバイナリまたはソースが残っているか
 
 ## Updates
 
 - 2026-06-09: JAIST ミラーから `grinedit-bin-rev194-20070115173728.zip` を取得し、公開ミラー上の最新候補として記録（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 - 2026-06-10: rev194 バイナリから [rev194-recovered-src](../sources/rev194-recovered-src.md)を復元し、コンパイル検証まで完了。
+- 2026-11-07: 旧項目「rev194 を現代 macOS で起動できるか」。rev194 の現代 macOS 起動可否は未検証のまま残し、起動確認と Java/SWT 版の延命を中止した状況を Open Questions に反映した。コンパイル成功から起動成功は判断しない（commit `a073edb`、`wiki/log.md:59-61`、[rev194 比較と将来判断](../analyses/rev194-comparison-and-future.md)の Updates 2026-06-10 より）。

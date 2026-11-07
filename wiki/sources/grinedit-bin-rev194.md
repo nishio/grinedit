@@ -50,9 +50,10 @@ rev194 は [alpha0.10 バイナリ](GRINEdit-alpha0.10-bin.md)の fat jar 形式
 ## Updates
 
 - 2026-06-10: この一次資料から [rev194-recovered-src](rev194-recovered-src.md)を生成。Java 95 ファイル、Python/Jython 78 ファイルを復元し、Java 19 でコンパイル検証済み。
+- 2026-11-07: 旧項目「rev194 を macOS の現代 SWT で起動できるか」。現代 macOS/SWT での起動可否は未検証のまま残し、2026-06-10 に起動確認と Java/SWT 版の延命を中止した状況を Open Questions に反映した（commit `a073edb`、`wiki/log.md:59-61`、[rev194 比較と将来判断](../analyses/rev194-comparison-and-future.md)の Updates 2026-06-10 より）。
 
 ## Open Questions
 
-- rev194 を macOS の現代 SWT で起動できるか
+- rev194 を macOS の現代 SWT で起動できるかは未検証。2026-06-10 に起動確認を中止し、Java/SWT 版を延命せず仕様抽出に使う方針へ移行した（[rev194 比較と将来判断](../analyses/rev194-comparison-and-future.md)の Updates より）
 - rev187 と rev194 の差分は何か
 - SourceForge/SourceForge.jp 以外に rev194 以降のバイナリまたはソースが残っているか

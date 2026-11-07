@@ -97,8 +97,7 @@ sources:
 
 ## Open Questions
 
-- YAML export の canonical form を rev194 形式にどこまで寄せるか
-- layout constants は rev194 に寄せるか、Web 操作用に調整するか
+- YAML export は `position/velocity` を canonical とし、`x/y` は互換 import とする方針と実装が入った。`version: grinedit-web-mvp` と `pinned` を持つ現在の出力を、rev194 形式にさらにどこまで寄せるか
 - Electron 化をいつ入れるか
 
 ## Updates
@@ -122,3 +121,8 @@ layout は `SimpleLayout` が最大10回の反復で各 vertex の `dVelList` �
 unpin 操作は alpha0.10 の `pythonScripts/menu/s_v_disanchored.py` に `make selected vertex dis-anchored` として存在するが、menu 登録行はコメントアウトされている。rev194 では明示 menu item は見つからず、`RenderableVertex.setDisanchored()` と `MO_MoveVertex` の Shift release による anchor remove が残っている。Web 版では操作発見性を優先し、選択中 vertex の pin を外す `Unpin` button を追加する。
 
 `web/` では `CommandGateway.unpinVertex()` と toolbar の `Unpin` button を追加した。button は選択中 vertex が pinned の場合だけ有効になり、実行後は Pinned count と YAML preview から `pinned: true` が消える。
+
+### 2026-11-07
+
+- 2026-11-07: 旧項目「YAML export の canonical form を rev194 形式にどこまで寄せるか」。YAML export の `position/velocity` 採用は決定・実装済みとして Open Questions を更新した。`version: grinedit-web-mvp` と `pinned` を持つため、rev194 形式への互換範囲全体は未決として残す（commit `98cd172`、`wiki/log.md:105-125`、`web/src/core/graph.ts:257-269`、`web/src/core/yaml.ts:69-101`、本ページの Updates 2026-06-10 より）。
+- 2026-11-07: 旧項目「layout constants は rev194 に寄せるか、Web 操作用に調整するか」。layout constants を rev194 に寄せる選択は決定・実装済みのため Open Questions から外した。`maxIter: 10`、spring length/strength `1.0/0.1`、repulsion radius/k `3.0/0.02` と Law params の反映を確認した。Java 版との実測による完全一致はこの判断に含めない（commit `98cd172`、`web/src/core/layout.ts:15-24,85-93`、`wiki/log.md:115-125`、本ページの Updates 2026-06-10 より）。
