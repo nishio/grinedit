@@ -156,3 +156,9 @@ alpha0.10 と rev194 の source から、unpin 相当の操作を確認し、[Ty
 ## [2026-11-07 20:30] file back | Open Questions の現状突合（Codex gpt-6.1-sol、閉じる 2・現状更新 9・継続 7・人の判断待ち 1）
 
 - grasp-nishio のセッションから、Codex に `## Open Questions` の各項目を一次ソース（git blame・Updates・log・参照先の repo）で突合させ、別の Codex セッションが全判定を敵対的に検証した。報告は raw/open-questions-triage-2026-11-07.md・raw/open-questions-verify-2026-11-07.md
+
+## [2026-12-04 03:01] lint | 11-07 の Open Questions 突合後の lint（直すものなし）
+
+- `python3 scripts/lint_wiki.py`: 重複ページID 0、孤立 0、壊れたリンク 0、index 未登録 0、frontmatter 不備 0。
+- 意味的: 前回 lint（2026-06-10）以降の変更は 11-07 の Open Questions 突合 1 本。更新後の各項目は TODO.md（Java/SWT 版延命の中止、Web MVP の実装済み項目）と食い違わない。`CommonGateway`（rev194 の Java）と `CommandGateway`（Web 版 TS）は別物で、どちらの表記も正しい。
+- 残したもの: 突合の「人の判断待ち 1」は raw がこの機械に無いため確かめていない。
