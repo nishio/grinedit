@@ -3,7 +3,7 @@
 ## [2026-06-09 21:36] setup | LLM Wiki を grinedit プロジェクトに instantiate
 
 `llm-wiki.md` のパターンに従い、GRINEdit プロジェクト用の LLM Wiki を scaffold。
-- `CLAUDE.md`（スキーマ）作成。GitHub公開予定のため GFM リンク方式を採用（monika-mentoring-wiki 準拠）
+- `CLAUDE.md`（スキーマ）作成。GitHub公開予定のため GFM リンク方式を採用（非公開のメンタリング記録の wiki に準拠）
 - `wiki/{index,log,concepts,entities,sources,analyses}` を作成
 - `scripts/lint_wiki.py`（GFM対応版）を配置
 - `llm-wiki.md` 末尾の「GRINEdit alpha0.10 restoration notes」を以下のページに migrate:
@@ -155,7 +155,7 @@ alpha0.10 と rev194 の source から、unpin 相当の操作を確認し、[Ty
 
 ## [2026-11-07 20:30] file back | Open Questions の現状突合（Codex gpt-6.1-sol、閉じる 2・現状更新 9・継続 7・人の判断待ち 1）
 
-- grasp-nishio のセッションから、Codex に `## Open Questions` の各項目を一次ソース（git blame・Updates・log・参照先の repo）で突合させ、別の Codex セッションが全判定を敵対的に検証した。報告は raw/open-questions-triage-2026-11-07.md・raw/open-questions-verify-2026-11-07.md
+- 西尾の横断の作業場（非公開）のセッションから、Codex に `## Open Questions` の各項目を一次ソース（git blame・Updates・log・参照先の repo）で突合させ、別の Codex セッションが全判定を敵対的に検証した。報告は raw/open-questions-triage-2026-11-07.md・raw/open-questions-verify-2026-11-07.md
 
 ## [2026-12-04 03:01] lint | 11-07 の Open Questions 突合後の lint（直すものなし）
 
