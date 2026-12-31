@@ -162,3 +162,18 @@ alpha0.10 と rev194 の source から、unpin 相当の操作を確認し、[Ty
 - `python3 scripts/lint_wiki.py`: 重複ページID 0、孤立 0、壊れたリンク 0、index 未登録 0、frontmatter 不備 0。
 - 意味的: 前回 lint（2026-06-10）以降の変更は 11-07 の Open Questions 突合 1 本。更新後の各項目は TODO.md（Java/SWT 版延命の中止、Web MVP の実装済み項目）と食い違わない。`CommonGateway`（rev194 の Java）と `CommandGateway`（Web 版 TS）は別物で、どちらの表記も正しい。
 - 残したもの: 突合の「人の判断待ち 1」は raw がこの機械に無いため確かめていない。
+
+## [2026-12-31 15:23] lint | 全頁を実装・一次資料と照合し、6 頁を直した
+
+- `python3 scripts/lint_wiki.py`: 重複ページID 0、孤立 0、壊れたリンク 0、index 未登録 0、frontmatter 不備 0
+- 直したもの:
+  - `alpha0.10-src/` には、zip との違いが 3 件ある（それまで `config.py` の追加しか書いていなかった）
+  - alpha0.10 は起動したが画面は空で、グラフの描画は未確認（`llm-wiki.md` の末尾にだけあった）
+  - バイナリ zip の同梱物、rev194 のメインクラス
+  - `MO_RedBackgroundWhenDoubleClicked` は decompile が要らなかった
+  - 物理法則は alpha0.10 にもあった。「推奨次アクション」は着手済み
+- 照合して合っていたもの: Java/Python のファイル数、rev194 zip のサイズと SHA-256、`.java.svn-base` 92・class 93、Web MVP の頁に書いた定数
+- 残したもの:
+  - `web/src/ui/canvas.ts` の `mouseMove` は、「3 未満の移動は無視」をグラフ座標で比べている。scale が 40 なら画面では約 120px 動かすまで頂点が動かない計算になる。コードを読んだだけで、動かして確かめてはいない
+  - `CLAUDE.md` の古い記述（「公開予定」、構成図に `web/` が無い）
+- Web のテストと Java のビルドは走らせていない

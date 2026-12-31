@@ -7,7 +7,7 @@ sources:
 
 # GRINEdit-alpha0.10-bin（バイナリ配布）
 
-[GRINEdit](../entities/GRINEdit.md) alpha0.10 のバイナリ配布物 `GRINEdit-alpha0.10.zip`。中身は `GRINEdit-alpha0.10.jar`、すなわち以下を内包する **fat jar**:
+[GRINEdit](../entities/GRINEdit.md) alpha0.10 のバイナリ配布物 `GRINEdit-alpha0.10.zip`。zip には `GRINEdit-alpha0.10.jar` のほかに `config.py`、`pythonScripts/`、`sampleData/`、`swt-win32-3139.dll` が入っている。jar は以下を内包する **fat jar**:
 
 - [Jython](../concepts/jython.md)
 - JFace / Eclipse runtime クラス
@@ -25,3 +25,4 @@ sources:
 ## Updates
 
 - 2026-06-09: 最新候補として [rev194 バイナリ](grinedit-bin-rev194.md)を取得し、alpha0.10 との差分を[rev194 比較と将来判断](../analyses/rev194-comparison-and-future.md)に整理。
+- 2026-12-31: zip の中身を jar だけのように書いていたので、同梱の `config.py`・`pythonScripts/`・`sampleData/`・DLL を足した（根拠: `GRINEdit-alpha0.10.zip` の一覧）。

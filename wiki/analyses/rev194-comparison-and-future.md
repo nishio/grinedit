@@ -17,7 +17,7 @@ sources:
 
 公開ミラー上で確認した最新候補は `grinedit-bin-rev194-20070115173728.zip`。JAIST ミラーでは 2006-06-10 の alpha0.10、2006-11-28 の rev187、2007-01-15 の rev194 が確認でき、rev194 が最も新しい（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 
-alpha0.10 と rev194 は、単なる小修正ではなく設計がかなり変わっている。rev194 では `Main-Class` が `GraphVisualizerTest` から `GRINEdit` へ変わり、fat jar から app jar + dependency jar へ移行し、plugin ディレクトリ、YAML/Pickle、JyConsole、CommonGateway、物理法則クラス群が追加されている（[alpha0.10 バイナリ](../sources/GRINEdit-alpha0.10-bin.md)、[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
+alpha0.10 と rev194 は、単なる小修正ではなく設計がかなり変わっている。rev194 では `Main-Class` が `GraphVisualizerTest` から `GRINEdit` へ変わり、fat jar から app jar + dependency jar へ移行し、plugin ディレクトリ、YAML/Pickle、JyConsole、CommonGateway が追加され、物理法則クラス群が `PL_*` として拡張されている（[alpha0.10 バイナリ](../sources/GRINEdit-alpha0.10-bin.md)、[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 
 バイナリからの逆復元は可能性が高い。rev194 の app jar には `.svn/text-base/*.java.svn-base` が 92 ファイル残っており、Java class 93 件の大半はソース断片から直接読める。追加で decompile が必要なのは、`BasicStrokeEdge`, `NewMouseHandler`, `NewMouseMediator` など少数に限られる（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 
@@ -30,7 +30,7 @@ alpha0.10 と rev194 は、単なる小修正ではなく設計がかなり変�
 - 永続化: alpha0.10 には `MA_LoadJSON` / `MA_SaveAsJSON` がある。rev194 では JSON menu action が消え、`MA_SaveAsYaml`、`plugins/grinedit-app/menu-YAML/init.py`、`menu-pickle/init.py`、`sampleData/yaml/` が確認できる。ただし YAML 保存メニューは JYAML のバグに触れたコメントで無効化されており、確認済みの主張は「YAML 読込プラグインと YAML 保存実装が存在」に留める（[alpha0.10 ソース](../sources/alpha0.10-src.md)、[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 - Plugin: rev194 は `PluginClassLoader` により `plugins/` 以下の jar を再帰探索し、`Mediator.loadClass` が通常 classpath で見つからない class を plugin classloader から読む（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 - GUI/console: rev194 は `GRINEditDefaultGUI` と `JyConsole-1.3.jar` を持ち、`menu-jyconsole` plugin から JyConsole を開く構成（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)、[Jython](../concepts/jython.md)より）。
-- レイアウト/物理法則: rev194 は `ILayout`, `SimpleLayout`, `SeparateComponentLayout`, `SparceLayout`, `PL_*` 物理法則群を追加し、`config.py` で `DEFAULT_PHYSICAL_LAWS` と `LAYOUT_ENGINE` を指定する（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
+- レイアウト/物理法則: rev194 は `ILayout`, `SimpleLayout`, `SeparateComponentLayout`, `SparceLayout` を追加し、`config.py` で `DEFAULT_PHYSICAL_LAWS` と `LAYOUT_ENGINE` を指定する。物理法則は alpha0.10 にも `SpringEdge`, `Repulsion`, `Anchor` があり、rev194 では `PL_SpringEdge`, `PL_Repulsion`, `PL_Anchor` になったうえで、`PL_Flow`, `PL_Gravity`, `PL_RigidBody`, `PL_NestedVertex` などが加わった（`alpha0.10-src/` と `rev194-recovered-src/` の `src/org/nishiohirokazu/layout/` の比較、[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 - 外部操作: rev194 は `CommonGateway` に `addVertex`, `addEdge`, `mod*`, `get*`, `batch`, `autoLayout`, `pause`, `rendering` などの共通 API を持ち、XML-RPC/Jython/保存形式の共通入口になっている（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）。
 
 ## GitHub 公開判断
@@ -59,6 +59,8 @@ Electron 化または Web アプリ化では、Canvas/WebGL 上に renderer と 
 2. 対象を Graph model、Renderable vertex/edge、layout/physical law、YAML/JSON import/export、CommonGateway 相当 API に絞る。
 3. Java UI の延命ではなく、TypeScript/Web/Electron 実装に寄せる。
 
+この 3 つは 2026-06-10 に [TypeScript + Web MVP](typescript-web-mvp.md) の仕様と `web/` の初期実装として着手済み（保存形式は YAML のみ実装、JSON は未実装）。現在の残タスクは `TODO.md` の「Next Web」にある。
+
 ## Open Questions
 
 - rev194 の source zip または SVN/CVS 履歴はどこかに残っているか
@@ -72,3 +74,4 @@ Electron 化または Web アプリ化では、Canvas/WebGL 上に renderer と 
 - 2026-06-10: [TypeScript + Web MVP](typescript-web-mvp.md) を作成し、`web/` に初期実装を追加。
 - 2026-11-07: 旧項目「WASM と Electron のどちらを最初の移植ターゲットにするか」。最初の移植先は TypeScript/Web、Electron は後段の配布形態と決定済みのため、WASM と Electron の初期ターゲット選択を Open Questions から外した。ブラウザ版 core と Canvas UI の実装も追加されている（commit `e43b677`、`wiki/log.md:63-78`、本ページの Updates 2026-06-10 および [TypeScript + Web MVP](typescript-web-mvp.md)より）。
 - 2026-11-07: 旧項目「YAML 保存が JYAML バグにより無効化されている件は、実際の現代 JVM でも再現するか」。現代 JVM での JYAML バグ再現は未検証のまま残し、Java/SWT 版の延命中止と TypeScript/Web 移植への移行を追記した。Web 版は `js-yaml` による入出力を実装している（commit `a073edb`、`e43b677`、`wiki/log.md:59-78`、`web/package.json:11-13`、[TypeScript + Web MVP](typescript-web-mvp.md)より）。
+- 2026-12-31: 物理法則クラス群を rev194 での新規追加と書いていたが、`SpringEdge`・`Repulsion`・`Anchor` は alpha0.10 にもあるので直した。「推奨次アクション」に、着手済みであることと現在の残タスクの場所を足した（根拠: 両ソースの `layout/`、`web/src/core/yaml.ts`、`TODO.md`）。

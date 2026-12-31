@@ -13,7 +13,7 @@ sources:
 GRINEdit は[西尾泰和](nishio-hirokazu.md)が2006年頃に開発したグラフ/関係（relation）エディタ・ビジュアライザ。SourceForge.jp の CVS プロジェクト `rel-visualizer` がリポジトリ。
 
 ## 基本情報
-- メインクラス: `org.nishiohirokazu.grinEdit.GraphVisualizerTest`（[alpha0.10-src](../sources/alpha0.10-src.md)より）
+- メインクラス: alpha0.10 は `org.nishiohirokazu.grinEdit.GraphVisualizerTest`（[alpha0.10-src](../sources/alpha0.10-src.md)より）、rev194 は `org.nishiohirokazu.grinEdit.GRINEdit`（[rev194 バイナリ](../sources/grinedit-bin-rev194.md)より）
 - 実装: Java（SWT/JFace ベースの GUI）+ [Jython](../concepts/jython.md) スクリプトで挙動を拡張する構成
 - CVS metadata: `:ext:hiroka-n@cvs.sourceforge.jp:/cvsroot/rel-visualizer`
 - 構成規模（alpha0.10 ソース）: Java 63ファイル + Python/Jython 35スクリプト

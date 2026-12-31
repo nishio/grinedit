@@ -45,12 +45,13 @@ rev194 は [alpha0.10 バイナリ](GRINEdit-alpha0.10-bin.md)の fat jar 形式
 
 - 配布物は Windows SWT を同梱しているため、macOS ではそのまま GUI 起動できない。
 - アプリ本体の Java ソース断片と Python/Jython スクリプトは配布物内に多く残っているため、rev194 のソース復元は現実的。
-- `BasicStrokeEdge.jar` と `MO_RedBackgroundWhenDoubleClicked.jar` は class のみで、別途 `javap` または decompiler が必要。
+- plugin jar の `BasicStrokeEdge.jar` と `MO_RedBackgroundWhenDoubleClicked.jar` は class のみ。ただし後者のソースはアプリ jar に `.java.svn-base` として残っており、decompile が必要だったのは `BasicStrokeEdge` の方（`rev194-recovered-src/MISSING-SOURCES.md` より）。
 
 ## Updates
 
 - 2026-06-10: この一次資料から [rev194-recovered-src](rev194-recovered-src.md)を生成。Java 95 ファイル、Python/Jython 78 ファイルを復元し、Java 19 でコンパイル検証済み。
 - 2026-11-07: 旧項目「rev194 を macOS の現代 SWT で起動できるか」。現代 macOS/SWT での起動可否は未検証のまま残し、2026-06-10 に起動確認と Java/SWT 版の延命を中止した状況を Open Questions に反映した（commit `a073edb`、`wiki/log.md:59-61`、[rev194 比較と将来判断](../analyses/rev194-comparison-and-future.md)の Updates 2026-06-10 より）。
+- 2026-12-31: `MO_RedBackgroundWhenDoubleClicked` も decompile が必要と書いていたのを、`rev194-recovered-src/MISSING-SOURCES.md` に合わせて直した。
 
 ## Open Questions
 
